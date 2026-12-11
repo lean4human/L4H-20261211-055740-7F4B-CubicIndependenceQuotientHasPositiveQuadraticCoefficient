@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty graph and other edgeless graphs have multiplicity equal to their independence number, so they cannot meet the gap condition.",
+      "clause": "finite-simple-graphs",
+      "conclusion": "Quadratic coefficient positivity is asked for every graph of this domain that meets the multiplicity condition.",
+      "definitions": "A finite vertex type with a simple graph structure gives the finite, loopless, undirected graphs stipulated in the introduction.",
+      "dependencies": "The graph convention is on page one. The paper's edgeless case is covered by Lemma Two dot Four.",
+      "hypotheses": "The graph may be connected or disconnected. The later multiplicity condition supplies the presence of an edge.",
+      "nonvacuity": "The graph of three disjoint edges is finite and simple and meets the required degree and multiplicity condition.",
+      "quantifiers": "The target universally quantifies a finite vertex type and every simple graph on it.",
+      "scope_and_credit": "The graph convention belongs to Bhardwaj and coauthors and applies to their question in Remark Four dot Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset contributes one to the constant coefficient, so the polynomial is nonzero and has a well-defined natural degree.",
+      "clause": "independence-polynomial-and-degree",
+      "conclusion": "The coefficient of each degree is the source count at that size, and the greatest realized size is the polynomial degree.",
+      "definitions": "The filter retains exactly the independent subsets. Each retained subset contributes a monomial whose exponent is its cardinality. Its sum counts subsets by size.",
+      "dependencies": "The authors define the independent set counts on page one and identify the polynomial degree with the independence number on page two.",
+      "hypotheses": "Finiteness makes the sum finite. Simple-graph irreflexivity makes the adjacency test valid even for two equal vertices.",
+      "nonvacuity": "In three disjoint edges, choosing one endpoint per edge gives independent triples and certifies that the polynomial reaches degree three.",
+      "quantifiers": "The powerset of the full vertex set enumerates each vertex subset once for every graph quantified in the target.",
+      "scope_and_credit": "The frozen expression presents the independence polynomial of the source by summing over sets in place of grouping terms by size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the polynomial evaluates to a nonzero integer at negative one, the corresponding multiplicity is zero.",
+      "clause": "negative-one-root-multiplicity",
+      "conclusion": "The integer root at negative one gives the linear factor written as one plus the polynomial variable in the target.",
+      "definitions": "The multiplicity uses evaluation at the integer negative one and measures the maximal power of the corresponding linear factor that divides the polynomial.",
+      "dependencies": "Page two defines the multiplicity notation. Mathlib supplies the integer polynomial root multiplicity used by the target.",
+      "hypotheses": "The constant coefficient one ensures the polynomial is nonzero when root multiplicity is used.",
+      "nonvacuity": "Adjoining one isolated vertex to three disjoint edges adds exactly one copy of the linear factor because the edge polynomial is nonzero at negative one.",
+      "quantifiers": "The multiplicity is defined separately for each graph from its own independence polynomial.",
+      "scope_and_credit": "The choice of the root at negative one is part of the question posed by the six authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The gap condition at zero multiplicity requires degree three and still asks for strict coefficient positivity.",
+      "clause": "zero-multiplicity",
+      "conclusion": "For multiplicity zero, the target factor has exponent zero and the quotient is the independence polynomial itself.",
+      "definitions": "A nonzero evaluation at negative one means the associated monic linear factor does not divide the polynomial, so its multiplicity is zero.",
+      "dependencies": "The convention agrees with the factor theorem for integer polynomials and the paper's use of multiplicity zero, for example in Theorem Five dot Fifteen.",
+      "hypotheses": "The implication for a nonzero evaluation is a convention for the boundary case. No positive multiplicity hypothesis is added to the statement.",
+      "nonvacuity": "Three disjoint edges have independence polynomial equal to the cube of one plus twice the variable and its evaluation at negative one is negative one.",
+      "quantifiers": "The multiplicity convention applies to any graph whose independence polynomial is nonzero at negative one.",
+      "scope_and_credit": "The zero-multiplicity sentence makes explicit the boundary used in the authors' question and retains the same quantified scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A degree below three cannot satisfy the additive equality. Edgeless graphs have gap zero because their polynomial is a power of the removed linear factor.",
+      "clause": "multiplicity-gap",
+      "conclusion": "Subtracting the degree of the removed factor leaves degree exactly three.",
+      "definitions": "The independence number equals the degree of the nonzero polynomial, and the multiplicity is a natural number.",
+      "dependencies": "Remark Four dot Four gives the gap. The integer polynomial ring has additive degrees for the product of nonzero polynomials.",
+      "hypotheses": "The equation in Lean says that the degree is exactly the multiplicity plus three. This implements the ordinary difference relation in Remark Four dot Four.",
+      "nonvacuity": "Three disjoint edges realize degree three with multiplicity zero, and adding one isolated vertex realizes degree four with multiplicity one.",
+      "quantifiers": "The degree gap is tested for each graph before requiring anything about its quotient.",
+      "scope_and_credit": "The hypothesis is the precise case posed on page eleven. The source uses the smaller gaps in its preceding results.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero exponent gives divisor one. At positive exponents the full power is removed, so the quotient has nonzero evaluation at negative one.",
+      "clause": "cubic-integer-quotient",
+      "conclusion": "The unique quotient has the source's cubic form, with three integer coefficients beyond the constant term and a nonzero leading coefficient.",
+      "definitions": "The divisor is the linear factor at negative one raised to the root multiplicity. The resulting quotient is a polynomial over the integers.",
+      "dependencies": "The correspondence uses monic linear factor divisibility, degree additivity, and cancellation over the integers. The manuscript factorization anchors the source reading.",
+      "hypotheses": "Under the exact degree gap, the quotient has degree three. Evaluation of the factorization at zero gives its constant coefficient one.",
+      "nonvacuity": "For three disjoint edges and one isolated vertex the quotient is the cube of one plus twice the variable after removing the linear factor once.",
+      "quantifiers": "Lean quantifies over every integer polynomial satisfying the factorization. Divisibility gives existence and cancellation makes this polynomial unique.",
+      "scope_and_credit": "Bhardwaj and coauthors give the cubic factorization and coefficient formulas in Remark Four dot Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero coefficient would violate strict positivity, and a negative coefficient would also violate it. Either would suffice in a graph meeting the gap.",
+      "clause": "strict-quadratic-positivity",
+      "conclusion": "Lean asserts zero is strictly less than the coefficient at index two, which is the affirmative proposition of the source question.",
+      "definitions": "The coefficient at index two of the quotient is the coefficient called b by the source authors.",
+      "dependencies": "The conclusion uses the exact coefficient identified in Remark Four dot Four. The authors' edge-count expression is an equivalent way to identify the inequality.",
+      "hypotheses": "The predicate is guarded by the exact degree gap and by the factorization identity that identifies the quotient.",
+      "nonvacuity": "For three disjoint edges, the quotient has quadratic coefficient twelve. Adding an isolated vertex retains this quotient under a positive exponent.",
+      "quantifiers": "The positivity predicate follows the universal quantification over graphs and applies to the unique quotient for each graph satisfying the gap.",
+      "scope_and_credit": "Bhardwaj and coauthors ask the strict positivity question on page eleven. The fixed team theorem addresses the separate Question Five dot Eight.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6713e3394dc0fc7004814228af1202fd87a1c1c6b104021ce27e847f481fffc0",
+  "repository": "lean4human/L4H-20261211-055740-7F4B-CubicIndependenceQuotientHasPositiveQuadraticCoefficient",
+  "reviewer_operation": "site-review-lNRjxkbbAWrk6RFEJSO-W52PrJwGGpLUxfxZwPo_uZ8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The introduction on pages one and two gives the graph conventions, independent set counts and multiplicity notation. Remark Four dot Four on page eleven supplies the exact degree gap, the integer cubic factorization and the strict coefficient question. Each is anchored in the frozen manuscript and the version-matched Lean source. The section's edge convention follows from the gap, and the two neighboring numbered questions have their own statements.",
+  "source_digest": "5b9bc4009caa629bfb382d2c1cf4d9c761206805251d7dbcb7146383374251ab",
+  "target_id": "proposition"
+}
