@@ -24,6 +24,30 @@
           "value": "本问考察除去负一根的全部线性因子后，所得三次多项式的二次项系数是否严格为正。按原作者的论证，肯定答案将推出这一情形下的独立多项式系数列单峰。"
         }
       },
+      "review": {
+        "boundary_cases": "Multiplicity zero is included through the polynomial root multiplicity convention. The degree gap excludes graphs of independence number below three and edgeless graphs, including the graph with no vertices.",
+        "correspondence": {
+          "conclusion": "For every graph under the gap condition, the unique quotient by the full power of the linear factor has strictly positive coefficient of degree two.",
+          "correspondence": "The constant term of the independence polynomial is one. The monic linear factor at negative one divides to exactly its root multiplicity. The resulting quotient is unique, has constant term one and degree three, and its coefficient of degree two is the coefficient in the question.",
+          "definitions": "Pages one and two define finite simple graphs, independent set counts including the empty set, the independence polynomial, its degree, and the multiplicity of the root at negative one. Lean sums a monomial per independent subset in the ring of integer polynomials.",
+          "hypotheses": "The sole nonautomatic condition is that the polynomial degree is exactly three more than the multiplicity at negative one. Both connected and disconnected graphs are included. The condition implies at least three vertices and the presence of an edge.",
+          "reviewer": "site-review-lNRjxkbbAWrk6RFEJSO-W52PrJwGGpLUxfxZwPo_uZ8",
+          "scope": "The target takes the affirmative side of the question in Remark Four dot Four. Question Four dot Five concerns classification at the preceding gaps, and Question Five dot Eight concerns a vertex-count bound for connected graphs. The authors discuss unimodality as a consequence of an affirmative answer.",
+          "source_statement": "Remark Four dot Four on page eleven of the first arXiv version asks whether the coefficient of degree two is strictly positive when the independence number exceeds the multiplicity at negative one by three."
+        },
+        "dependencies": "The correspondence uses the independence polynomial definitions on pages one and two and the factorization in Remark Four dot Four, together with divisibility by the indicated power of the monic linear factor and degree additivity in the integer polynomial ring. The target imports Mathlib.",
+        "domains": "Vertex sets are finite and adjacency is that of a simple graph. All independent subsets, including the empty subset, are counted in a polynomial over the integers. Multiplicity and degree are natural numbers.",
+        "evidence": {
+          "audit_sha256": "05a772987afbd00a8b6b87fc7381714cfec3ff2d2e3d515427515100ea705df8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6713e3394dc0fc7004814228af1202fd87a1c1c6b104021ce27e847f481fffc0"
+        },
+        "nonvacuity": "Three disjoint edges have independence number three and multiplicity zero. Adding one isolated vertex increases each number by one, preserves the gap and quotient, and gives an example with positive multiplicity.",
+        "preparer": "site-publication-c6c1fa26356d569c96e34c554e5d3d6d9a6ecdc9",
+        "reviewer": "site-review-lNRjxkbbAWrk6RFEJSO-W52PrJwGGpLUxfxZwPo_uZ8",
+        "source_sha256": "5b9bc4009caa629bfb382d2c1cf4d9c761206805251d7dbcb7146383374251ab",
+        "target_digest": "38fd4a013c5da0f2d74d8269152c84ff955fce7262c4a6c2e254d8d70829b863"
+      },
       "source": {
         "authors": [
           "Om Prakash Bhardwaj",
@@ -39,7 +63,7 @@
         "revision": "c6c1fa26356d569c96e34c554e5d3d6d9a6ecdc9",
         "sha256": "5b9bc4009caa629bfb382d2c1cf4d9c761206805251d7dbcb7146383374251ab"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "38fd4a013c5da0f2d74d8269152c84ff955fce7262c4a6c2e254d8d70829b863"
     }
   }
